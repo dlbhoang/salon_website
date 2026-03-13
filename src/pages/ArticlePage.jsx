@@ -1,5 +1,7 @@
+import React from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { articles } from '../data/articles.js'
+import { Marquee } from '../ui/Marquee.jsx'
 
 export function ArticlePage() {
   const { id } = useParams()
@@ -33,8 +35,22 @@ export function ArticlePage() {
 
       <div className="article__content">
         {a.content.map((p, idx) => (
-          <p key={idx}>{p}</p>
+          <React.Fragment key={idx}>
+            <p>{p}</p>
+            {idx < a.content.length - 1 && (
+              <Marquee text="Khuyến mãi đặc biệt: Giảm giá 20% cho dịch vụ nhuộm tóc! Liên hệ ngay để đặt lịch." />
+            )}
+          </React.Fragment>
         ))}
+      </div>
+
+      <div className="share-buttons" style={{ marginTop: '20px', textAlign: 'center' }}>
+        <button 
+          className="btn btn--ghost" 
+          onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank')}
+        >
+          Chia sẻ lên Facebook
+        </button>
       </div>
 
       <div className="article__back">

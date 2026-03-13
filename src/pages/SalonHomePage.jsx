@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { salonServices } from '../data/salonServices.js'
 import { formatVnd } from '../utils/money.js'
 import { useSalonPosts } from '../features/salonPosts/useSalonPosts.js'
+import { products } from '../data/products.js'
 
 export function SalonHomePage() {
   const topServices = salonServices.slice(0, 3)
@@ -69,6 +70,25 @@ export function SalonHomePage() {
             ))}
           </div>
         </div>
+
+        <div style={{ marginTop: 14 }}>
+          <div className="sideTitle">Sản phẩm bán chạy</div>
+          <div className="cards" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
+            {products.slice(0, 5).map((product) => (
+              <div key={product.id} className="card">
+                <img className="card__img" src={product.image} alt={product.name} />
+                <div className="card__body">
+                  <div className="pill pill--muted">{product.category}</div>
+                  <div className="card__title">{product.name}</div>
+                  <div className="card__price">{formatVnd(product.price)}</div>
+                  <Link className="btn btn--ghost btn--full" to="/san-pham">
+                    Mua ngay
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <aside className="panel panel--side">
@@ -82,10 +102,8 @@ export function SalonHomePage() {
         </div>
 
         <div className="adBox">
-          <div className="adBox__title">Đặt lịch (demo)</div>
-          <div className="adBox__text">Gọi/Zalo: 09xx xxx xxx</div>
-          <a className="btn btn--full" href="#">
-            Liên hệ
+          <a href="https://shopee.vn/shop/..." target="_blank" rel="noopener noreferrer">
+            <img src="https://cf.shopee.vn/file/.../shopee-shop-image.jpg" alt="Shop Shopee" style={{ width: '100%', borderRadius: '8px' }} />
           </a>
         </div>
       </aside>
